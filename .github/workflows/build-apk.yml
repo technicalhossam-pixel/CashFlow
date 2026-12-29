@@ -157,15 +157,10 @@ jobs:
           }
           EOF
 
-          cat <<'EOF' > android-build/gradle/wrapper/gradle-wrapper.properties
-          distributionBase=GRADLE_USER_HOME
-          distributionPath=wrapper/dists
-          distributionUrl=https\://services.gradle.org/distributions/gradle-8.5-bin.zip
-          zipStoreBase=GRADLE_USER_HOME
-          zipStorePath=wrapper/dists
-          EOF
-
-          curl -sL -o android-build/gradlew https://raw.githubusercontent.com/gradle/gradle/v8.5.0/gradlew
+          curl -sL -o gradle-8.5-bin.zip https://services.gradle.org/distributions/gradle-8.5-bin.zip
+          unzip -q gradle-8.5-bin.zip -d /opt
+          ln -sf /opt/gradle-8.5/bin/gradle /usr/local/bin/gradle
+          gradle wrapper --gradle-version 8.5 --distribution-type all --project-dir android-build
           chmod +x android-build/gradlew
 
       - name: Build Debug APK
