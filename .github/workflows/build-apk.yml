@@ -15,47 +15,44 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Verify required web files
-        run: |
-          test -f www/index.html
-          test -f capacitor.config.json
-          test -f package.json
+        uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "22"
 
-      - name: Setup Java (JDK 17 for Capacitor 6)
-        uses: actions/setup-java@v4
+      - name: Setup Java
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
 
-      - name: Install dependencies
-        run: npm install
+      - name: Verify files
+        run: |
+          ls -la
+          test -f www/index.html
+          test -f capacitor.config.json
+          test -f package.json
 
-      - name: Add and sync Android platform
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Add and sync Android
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
 
-      - name: Make gradlew executable
-        run: chmod +x android/gradlew
-
       - name: Build Debug APK
         run: |
           cd android
-          ./gradlew assembleDebug --stacktrace
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      - name: Upload Debug APK artifact
-        uses: actions/upload-artifact@v4
-        if: always()
+      - name: Upload APK
+        uses: actions/upload-artifact@v5
         with:
           name: cash-flow-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: ignore
