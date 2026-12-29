@@ -1,0 +1,8 @@
+{
+  "appId": "com.cairo.cashflow",
+  "appName": "مصاريف الطريق",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
